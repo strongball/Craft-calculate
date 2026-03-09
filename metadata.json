@@ -1,0 +1,5 @@
+{
+  "name": "裝備製作成本最佳化評估",
+  "description": "計算遊戲中裝備製作的最佳策略與預期成本，支援動態調整機率與花費。",
+  "requestFramePermissions": []
+}
