@@ -13,6 +13,12 @@ export interface CraftingParams {
   boosts: BoostItem[];
 }
 
+export interface Template {
+  id: string;
+  name: string;
+  params: CraftingParams;
+}
+
 export interface Action {
   id: string;
   name: string;

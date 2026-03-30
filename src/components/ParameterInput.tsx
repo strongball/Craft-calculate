@@ -10,18 +10,21 @@ interface ParameterInputProps {
 export function ParameterInput({ params, onChange }: ParameterInputProps) {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
+    // Allow empty string for better typing experience
+    const numValue = value === '' ? 0 : parseFloat(value);
     onChange({
       ...params,
-      [name]: parseFloat(value) || 0
+      [name]: numValue
     });
   };
 
   const handleBoostChange = (id: string, field: keyof BoostItem, value: string) => {
     const newBoosts = params.boosts.map(b => {
       if (b.id === id) {
+        const val = field === 'name' ? value : (value === '' ? 0 : parseFloat(value));
         return {
           ...b,
-          [field]: field === 'name' ? value : parseFloat(value) || 0
+          [field]: val
         };
       }
       return b;
@@ -58,7 +61,7 @@ export function ParameterInput({ params, onChange }: ParameterInputProps) {
             <input
               type="number"
               name="baseRate"
-              value={params.baseRate}
+              value={params.baseRate || ''}
               onChange={handleChange}
               className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all"
               step="0.1"
@@ -71,7 +74,7 @@ export function ParameterInput({ params, onChange }: ParameterInputProps) {
             <input
               type="number"
               name="baseCost"
-              value={params.baseCost}
+              value={params.baseCost || ''}
               onChange={handleChange}
               className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all"
               step="0.1"
@@ -84,7 +87,7 @@ export function ParameterInput({ params, onChange }: ParameterInputProps) {
             <input
               type="number"
               name="freeAttempts"
-              value={params.freeAttempts}
+              value={params.freeAttempts || ''}
               onChange={handleChange}
               className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all"
               step="1"
@@ -97,7 +100,7 @@ export function ParameterInput({ params, onChange }: ParameterInputProps) {
             <input
               type="number"
               name="scrollCost"
-              value={params.scrollCost}
+              value={params.scrollCost || ''}
               onChange={handleChange}
               className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all"
               step="0.1"
@@ -133,7 +136,7 @@ export function ParameterInput({ params, onChange }: ParameterInputProps) {
                   <label className="block text-xs text-slate-400 mb-1">加成 (%)</label>
                   <input
                     type="number"
-                    value={boost.addRate}
+                    value={boost.addRate || ''}
                     onChange={(e) => handleBoostChange(boost.id, 'addRate', e.target.value)}
                     className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-white text-sm focus:ring-2 focus:ring-indigo-500 outline-none"
                     step="0.1"
@@ -143,7 +146,7 @@ export function ParameterInput({ params, onChange }: ParameterInputProps) {
                   <label className="block text-xs text-slate-400 mb-1">花費 (億)</label>
                   <input
                     type="number"
-                    value={boost.cost}
+                    value={boost.cost || ''}
                     onChange={(e) => handleBoostChange(boost.id, 'cost', e.target.value)}
                     className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-white text-sm focus:ring-2 focus:ring-indigo-500 outline-none"
                     step="0.1"
